@@ -1,20 +1,19 @@
 version: 2
 updates:
-  # Note: This repository currently uses bun.lock instead of package-lock.json.
-  # To keep lockfiles in sync on Dependabot PRs, either commit a package-lock.json
-  # and switch CI to `npm ci`, or change `package-ecosystem` below to "bun".
-  - package-ecosystem: 'npm'
-    directory: '/'
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: 'weekly'
-    open-pull-requests-limit: 10
-    labels:
-      - 'dependencies'
-
-  - package-ecosystem: 'github-actions'
-    directory: '/'
+      interval: monthly
+    groups:
+      npm-minor:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: 'weekly'
-    open-pull-requests-limit: 5
-    labels:
-      - 'ci'
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
